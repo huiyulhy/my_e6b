@@ -571,6 +571,11 @@ class Leg:
     # The cruise power setting this row's airspeed and fuel flow were read at.
     # None on rows that are not level flight, which have no cruise setting.
     cruise_rpm: float | None = None
+    # The POH fuel flow at that setting, before the row's fuel is rounded up
+    # to the tenth written in the box. What the VFR reserve is measured at:
+    # recovering a rate from the rounded fuel instead turns 0.1 gal over a
+    # four-second sliver of cruise into 90 gph.
+    fuel_flow_gph: float | None = None
 
     # What this leg does about altitude: climb | cruise | descent. The declared
     # type, which is not always what the altitudes ended up doing -- see
@@ -1587,6 +1592,7 @@ def _build_flight(
                 overridden=overridden,
                 flight_index=flight_index,
                 cruise_rpm=leg_rpm,
+                fuel_flow_gph=leg_cruise.gph if phase == "cruise" else None,
                 segment_type=phase,
                 entry_altitude_ft=segment.entry_altitude_ft,
                 exit_altitude_ft=segment.exit_altitude_ft,
@@ -1798,11 +1804,16 @@ def _reserve_gph(legs: list[Leg], default_gph: float) -> float:
     Falls back to the flight's nominal setting for a profile with no level
     flight in it at all -- a short hop that climbs and descends and nothing
     else, which has no cruise to measure.
+
+    The rate is each row's POH fuel flow, not its fuel divided by its time.
+    A row's fuel is rounded up to the tenth written on the log, and on a
+    sliver of cruise -- a waypoint a tenth of a mile past the top of climb --
+    0.1 gal over four seconds read as 90 gph and asked for a 45 gal reserve.
     """
     rates = [
-        leg.fuel_gal / (leg.ete_min / 60.0)
+        leg.fuel_flow_gph
         for leg in legs
-        if leg.phase == "cruise" and leg.ete_min > 0
+        if leg.phase == "cruise" and leg.fuel_flow_gph is not None
     ]
     return max(rates) if rates else default_gph
 

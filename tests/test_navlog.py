@@ -326,6 +326,34 @@ class TestFuelReserve:
             day.reserve_required_gal * 45.0 / 30.0, abs=0.2
         )
 
+    def test_a_sliver_of_cruise_does_not_inflate_the_reserve(self):
+        """A waypoint a tenth of a mile past the top of climb leaves a cruise
+        row of a few seconds. Its fuel is rounded up to 0.1 gal, and reading
+        the reserve's rate back off that rounded figure made it 90 gph and the
+        reserve 45 gal. The rate is the POH fuel flow, so the sliver changes
+        nothing."""
+        plain = nl.build_navlog([KSQL, KSBP], 7500, conditions=CALM, planning_mode="hybrid")
+        toc = next(leg for leg in plain.legs if leg.end_role == "TOC")
+        geo = inverse(KSQL.position, KSBP.position)
+        sliver = nl.Waypoint(
+            "SLIVER",
+            geo.point_at_fraction((toc.cumulative_distance_nm + 0.12) / geo.distance_nm),
+            "waypoint",
+        )
+        log = nl.build_navlog([KSQL, sliver, KSBP], 7500, conditions=CALM, planning_mode="hybrid")
+        short = min((leg for leg in log.legs if leg.phase == "cruise"), key=lambda leg: leg.ete_min)
+        assert short.ete_min < 0.2 and short.fuel_gal == pytest.approx(0.1)
+        assert log.reserve_required_gal == pytest.approx(plain.reserve_required_gal)
+        assert log.reserve_required_gal < 6.0
+
+    def test_the_reserve_is_measured_at_the_charts_fuel_flow(self):
+        log = nl.build_navlog([KSQL, KSBP], 7500, conditions=CALM, planning_mode="hybrid")
+        cruise = [leg for leg in log.legs if leg.phase == "cruise"]
+        assert all(leg.fuel_flow_gph is not None for leg in cruise)
+        assert all(leg.fuel_flow_gph is None for leg in log.legs if leg.phase != "cruise")
+        flow = max(leg.fuel_flow_gph for leg in cruise)
+        assert log.reserve_required_gal == pytest.approx(flow * 30.0 / 60.0, abs=0.1)
+
 
 class TestConditions:
     def test_hot_day_costs_more_time_and_more_climb_fuel(self):
