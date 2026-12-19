@@ -1,7 +1,27 @@
 {
   "version": 1,
-  "generated": "2026-10-31",
+  "generated": "2026-12-19",
   "charts": [
+    {
+      "kind": "sectional",
+      "slug": "klamath_falls_sec",
+      "name": "Klamath Falls SEC",
+      "width": 17910,
+      "height": 12398,
+      "pixel_m": 42.33506735816971,
+      "bounds": [
+        -126.17510049774312,
+        39.77615922491995,
+        -116.62435427609844,
+        44.61028868070565
+      ],
+      "min_zoom": 5,
+      "max_zoom": 12,
+      "effective": "2026-10-29",
+      "expires": "2026-12-23",
+      "note": null,
+      "source_bytes": 86591091
+    },
     {
       "kind": "sectional",
       "slug": "los_angeles_sec",
@@ -16,7 +36,7 @@
         36.672345654386966
       ],
       "min_zoom": 5,
-      "max_zoom": 10,
+      "max_zoom": 12,
       "effective": "2026-10-29",
       "expires": "2026-12-23",
       "note": null,
@@ -36,7 +56,7 @@
         40.63945206180063
       ],
       "min_zoom": 5,
-      "max_zoom": 10,
+      "max_zoom": 12,
       "effective": "2026-10-29",
       "expires": "2026-12-23",
       "note": null,
@@ -56,7 +76,7 @@
         34.54588611313607
       ],
       "min_zoom": 5,
-      "max_zoom": 12,
+      "max_zoom": 13,
       "effective": "2026-10-29",
       "expires": "2026-12-23",
       "note": null,
@@ -76,7 +96,7 @@
         34.54273551900136
       ],
       "min_zoom": 5,
-      "max_zoom": 12,
+      "max_zoom": 13,
       "effective": "2026-10-29",
       "expires": "2026-12-23",
       "note": null,
@@ -96,7 +116,7 @@
         38.32459909971787
       ],
       "min_zoom": 5,
-      "max_zoom": 12,
+      "max_zoom": 13,
       "effective": "2026-10-29",
       "expires": "2026-12-23",
       "note": null,
@@ -116,7 +136,7 @@
         38.26107912643405
       ],
       "min_zoom": 5,
-      "max_zoom": 12,
+      "max_zoom": 13,
       "effective": "2026-10-29",
       "expires": "2026-12-23",
       "note": null,

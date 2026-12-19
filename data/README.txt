@@ -1,13 +1,13 @@
-AIS subscriber files effective date October 29, 2026.
+AIS subscriber files effective date November 26, 2026.
 
 Dear Subscribers,
 
-For the October 29, 2026 subscriber files, the files incorporate data 
+For the November 26, 2026 subscriber files, the files incorporate data 
 published in the daily National Flight Data Digest (NFDD) through
  
-    NFDD 186 dated 09/28/2026.  
+    NFDD 205 dated 10/26/2026.  
 
-The October 29, 2026 cycle is a 56 Day Major Cycle subscriber set. 
+The November 26, 2026 cycle is a 28 Day Change Notice Cycle subscriber set. 
 
 By FAA policy and order, some NASR resources, generally categorized as 
 "Enroute", are only updated on a 56 day charting basis. The following legacy 
@@ -199,6 +199,29 @@ ATS NON-REGULATORY AIRWAYS (ATS.txt) PREFERRED DIRECTION INFORMATION
     NOTE: In order to maintain consistency in NASR all references, titles, and 
     headings to SINGLE DIRECTION was removed effective for 03 September 2026 
     and retitled to indicate PREFERRED DIRECTION in the latest NASR release. 
+
+AIRPORT (APT.txt) CUSTOMS AND BORDER PROTECTION (CBP) DATA REMOVAL
+
+    NOTE: U.S. Customs and Border Protection (CBP) data will be removed from 
+    the Airport (APT.txt) NASR Subscriber file scheduled for the December 24, 
+    2026 effective date. In APT.txt, data elements 'E79' and 'E80' will be 
+    removed from the NASR database and will no longer be contained in NASR 
+    Subscriber files. These fields in the legacy apt.txt subscriber file will 
+    be NULL starting with the December 24, 2026 AIRAC cycle. Reference remarks 
+    associated with these fields will also be deleted. Customs related remarks 
+    currently published in the Airport Remarks, Seaplane Remarks, and Military 
+    Remarks will remain. 
+    
+    Comparable CBP data in a .CSV format can be found on the CBP website at: 
+    https://www.cbp.gov/travel/general-aviation-processing/general-aviation-
+    airports. 
+    
+    A Data Product Notice (DPN) has been issued that further describes the 
+    removal of CBP data from the NASR Subscriber file data set and provides 
+    Users with a link to the CBP site. The DPN may be found at the following 
+    link: 
+    https://www.faa.gov/air_traffic/flight_info/aeronav/safety_alerts/media/
+    NASR_26-03_DPN_CBP_Data_Removal.pdf .
 
 AIRPORT (APT.txt) NEW FUEL TYPES
 
